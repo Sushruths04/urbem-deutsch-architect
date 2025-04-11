@@ -1,6 +1,7 @@
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
 
 const Research = () => {
   return (
@@ -36,20 +37,54 @@ const Research = () => {
                   This research area will be expanded with detailed German residential building data and analysis in the next phase of our project.
                 </p>
               </div>
-              <div className="bg-urbem-light-gray p-6 rounded-lg">
-                <h3 className="text-xl font-semibold text-urbem-blue mb-4">Research Highlights</h3>
-                <div className="space-y-4">
-                  <div>
-                    <h4 className="font-medium text-urbem-blue">Building Typology Classification</h4>
-                    <p className="text-sm text-urbem-gray">Classification system for German residential buildings based on architectural characteristics and energy performance.</p>
+              <div className="space-y-6">
+                <div className="bg-urbem-light-gray p-6 rounded-lg">
+                  <h3 className="text-xl font-semibold text-urbem-blue mb-4">Research Highlights</h3>
+                  <div className="space-y-4">
+                    <div>
+                      <h4 className="font-medium text-urbem-blue">Building Typology Classification</h4>
+                      <p className="text-sm text-urbem-gray">Classification system for German residential buildings based on architectural characteristics and energy performance.</p>
+                    </div>
+                    <div>
+                      <h4 className="font-medium text-urbem-blue">Regional Energy Consumption Patterns</h4>
+                      <p className="text-sm text-urbem-gray">Analysis of how geographic location and climate zones affect residential energy usage across Germany.</p>
+                    </div>
+                    <div>
+                      <h4 className="font-medium text-urbem-blue">Retrofit Impact Assessment</h4>
+                      <p className="text-sm text-urbem-gray">Evaluation of energy savings achieved through various renovation measures in different building types.</p>
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="font-medium text-urbem-blue">Regional Energy Consumption Patterns</h4>
-                    <p className="text-sm text-urbem-gray">Analysis of how geographic location and climate zones affect residential energy usage across Germany.</p>
+                </div>
+                
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="overflow-hidden rounded-lg border border-gray-200">
+                    <div className="w-full">
+                      <AspectRatio ratio={4/3}>
+                        <img 
+                          src="/lovable-uploads/67cc93ce-0ba9-4c84-aff1-7cd08726a9b5.png" 
+                          alt="German residential building with solar panels" 
+                          className="object-cover w-full h-full"
+                        />
+                      </AspectRatio>
+                    </div>
+                    <div className="p-3 bg-white">
+                      <p className="text-sm text-urbem-gray">Modern German residential building with roof-mounted solar thermal collectors</p>
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="font-medium text-urbem-blue">Retrofit Impact Assessment</h4>
-                    <p className="text-sm text-urbem-gray">Evaluation of energy savings achieved through various renovation measures in different building types.</p>
+                  
+                  <div className="overflow-hidden rounded-lg border border-gray-200">
+                    <div className="w-full">
+                      <AspectRatio ratio={4/3}>
+                        <img 
+                          src="/lovable-uploads/c6986aec-fdd3-4281-831c-f683eb7a8a8c.png" 
+                          alt="Energy-efficient German home with solar technology" 
+                          className="object-cover w-full h-full"
+                        />
+                      </AspectRatio>
+                    </div>
+                    <div className="p-3 bg-white">
+                      <p className="text-sm text-urbem-gray">Single-family energy-efficient home with integrated solar collection system</p>
+                    </div>
                   </div>
                 </div>
               </div>

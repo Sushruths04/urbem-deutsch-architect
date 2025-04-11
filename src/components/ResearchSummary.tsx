@@ -3,17 +3,22 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "react-router-dom";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
 
 const researchAreas = [
   {
     title: "Residential Building Analysis",
     description: "Research on energy consumption patterns, thermal performance, and sustainability metrics in German residential buildings.",
-    link: "/research#residential"
+    link: "/research#residential",
+    image: "/lovable-uploads/67cc93ce-0ba9-4c84-aff1-7cd08726a9b5.png",
+    imageAlt: "German residential building with solar panels"
   },
   {
     title: "Commercial Building Efficiency",
     description: "Studies on energy optimization, operational costs, and environmental impact of commercial buildings across Germany.",
-    link: "/research#commercial"
+    link: "/research#commercial",
+    image: "/lovable-uploads/c6986aec-fdd3-4281-831c-f683eb7a8a8c.png",
+    imageAlt: "Energy-efficient German home with solar technology"
   },
   {
     title: "Historical Building Adaptation",
@@ -40,6 +45,19 @@ const ResearchSummary = () => {
                 <CardTitle className="text-urbem-blue">{area.title}</CardTitle>
                 <CardDescription className="text-urbem-gray">{area.description}</CardDescription>
               </CardHeader>
+              
+              {area.image && (
+                <CardContent className="flex-grow p-3">
+                  <AspectRatio ratio={4/3} className="overflow-hidden rounded-md">
+                    <img 
+                      src={area.image} 
+                      alt={area.imageAlt} 
+                      className="object-cover w-full h-full transition-transform hover:scale-105 duration-300"
+                    />
+                  </AspectRatio>
+                </CardContent>
+              )}
+              
               <CardFooter className="mt-auto">
                 <Button asChild variant="ghost" className="text-urbem-blue hover:text-urbem-light-blue">
                   <Link to={area.link} className="flex items-center">
