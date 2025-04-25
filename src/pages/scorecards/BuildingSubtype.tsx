@@ -1,4 +1,3 @@
-
 import { useParams, Navigate } from "react-router-dom";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
@@ -37,6 +36,9 @@ const validPaths: Record<string, string[]> = {
 const BuildingSubtype = () => {
   const { type, subtype } = useParams<{ type: string; subtype: string }>();
   
+  // Check if this is apartment blocks - if so, skip settlement/growth steps
+  const isApartmentBlocks = type === 'residential' && subtype === 'apartment-blocks';
+  
   // Check if this is a valid path
   if (!type || !subtype || !validPaths[type] || !validPaths[type].includes(subtype)) {
     return <Navigate to="/scorecards" replace />;
@@ -65,7 +67,10 @@ const BuildingSubtype = () => {
                 title={region.title}
                 imageSrc={region.image}
                 imageAlt={`${region.title} region map`}
-                link={`/scorecards/${type}/${subtype}/${region.id}`}
+                // Use different link format for apartment blocks
+                link={isApartmentBlocks 
+                  ? `/scorecards/${type}/${subtype}/${region.id}`
+                  : `/scorecards/${type}/${subtype}/${region.id}`}
               />
             ))}
           </div>

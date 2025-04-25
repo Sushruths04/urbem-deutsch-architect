@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -16,6 +15,7 @@ import BuildingRegion from "./pages/scorecards/BuildingRegion";
 import BuildingSettlement from "./pages/scorecards/BuildingSettlement";
 import FinalScorecard from "./pages/scorecards/FinalScorecard";
 import NotFound from "./pages/NotFound";
+import ApartmentBlockList from "./pages/scorecards/ApartmentBlockList";
 
 const queryClient = new QueryClient();
 
@@ -32,15 +32,17 @@ const App = () => (
           <Route path="/publications" element={<Publications />} />
           <Route path="/contact" element={<Contact />} />
           
-          {/* Scorecard Routes */}
           <Route path="/scorecards" element={<Scorecards />} />
           <Route path="/scorecards/:type" element={<BuildingType />} />
           <Route path="/scorecards/:type/:subtype" element={<BuildingSubtype />} />
           <Route path="/scorecards/:type/:subtype/:region" element={<BuildingRegion />} />
+          <Route 
+            path="/scorecards/residential/apartment-blocks/:region" 
+            element={<ApartmentBlockList />} 
+          />
           <Route path="/scorecards/:type/:subtype/:region/:settlement" element={<BuildingSettlement />} />
           <Route path="/scorecards/:type/:subtype/:region/:settlement/:growth" element={<FinalScorecard />} />
           
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
