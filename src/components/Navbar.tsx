@@ -31,6 +31,9 @@ const Navbar = () => {
             <Link to="/publications" className="text-urbem-gray hover:text-urbem-blue px-3 py-2 text-sm font-medium transition-colors duration-200">
               Publications
             </Link>
+            <Link to="/scorecards" className="text-urbem-gray hover:text-urbem-blue px-3 py-2 text-sm font-medium transition-colors duration-200">
+              Scorecards
+            </Link>
             <Link to="/contact" className="text-urbem-gray hover:text-urbem-blue px-3 py-2 text-sm font-medium transition-colors duration-200">
               Contact
             </Link>
@@ -81,6 +84,13 @@ const Navbar = () => {
               onClick={() => setIsMenuOpen(false)}
             >
               Publications
+            </Link>
+            <Link 
+              to="/scorecards" 
+              className="block px-3 py-2 text-urbem-gray hover:bg-urbem-light-gray hover:text-urbem-blue text-base font-medium"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              Scorecards
             </Link>
             <Link 
               to="/contact" 
