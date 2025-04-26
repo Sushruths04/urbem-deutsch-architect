@@ -4,12 +4,13 @@ import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import { Button } from "@/components/ui/button";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
-import { Download } from "lucide-react";
+import { Download, FilePdf, FileText } from "lucide-react";
 import ScorecardBreadcrumbs from "../../components/ScorecardBreadcrumbs";
 import StepProgress from "../../components/StepProgress";
 import { capitalizeFirstLetter } from "../../utils/helpers";
+import { getPdfFileName } from "../../utils/buildingImages";
 
-// Sample data for the scorecard table
+// Sample data structure for the scorecard table
 const scorecardData = [
   { 
     ageClass: "-1918", 
@@ -79,11 +80,32 @@ const FinalScorecard = () => {
     return <Navigate to="/scorecards" replace />;
   }
   
+  // Get the PDF filename based on parameters
+  const pdfFileName = getPdfFileName({
+    type,
+    subtype: subtype || "",
+    region: region || "",
+    settlement,
+    growth
+  });
+  
   // Format for display
   const regionName = capitalizeFirstLetter(region || "");
   const subtypeName = subtype?.split('-').map(capitalizeFirstLetter).join('-');
   const settlementName = capitalizeFirstLetter(settlement || "");
   const growthName = capitalizeFirstLetter(growth);
+  
+  const handleDownloadAll = () => {
+    // If there's a matching PDF, trigger its download
+    if (pdfFileName) {
+      const link = document.createElement('a');
+      link.href = `/lovable-uploads/${pdfFileName}`;
+      link.download = pdfFileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  };
   
   return (
     <div className="min-h-screen flex flex-col">
@@ -99,7 +121,10 @@ const FinalScorecard = () => {
           </h1>
           
           <div className="flex justify-end mb-6">
-            <Button className="flex items-center gap-2">
+            <Button 
+              className="flex items-center gap-2"
+              onClick={handleDownloadAll}
+            >
               <Download size={16} />
               Download All PDFs
             </Button>
@@ -124,17 +149,39 @@ const FinalScorecard = () => {
                     <TableCell>{item.facadeType}</TableCell>
                     <TableCell>
                       {item.pdf && (
-                        <Button variant="outline" size="sm" className="flex items-center gap-1">
-                          <Download size={14} />
-                          PDF
+                        <Button 
+                          variant="outline" 
+                          size="sm" 
+                          className="flex items-center gap-1"
+                          asChild
+                        >
+                          <a 
+                            href={`/lovable-uploads/${pdfFileName}`}
+                            download
+                            className="flex items-center gap-1"
+                          >
+                            <FilePdf size={14} />
+                            PDF
+                          </a>
                         </Button>
                       )}
                     </TableCell>
                     <TableCell>
                       {item.csv && (
-                        <Button variant="outline" size="sm" className="flex items-center gap-1">
-                          <Download size={14} />
-                          CSV
+                        <Button 
+                          variant="outline" 
+                          size="sm" 
+                          className="flex items-center gap-1"
+                          asChild
+                        >
+                          <a 
+                            href={`/lovable-uploads/${pdfFileName.replace('.pdf', '.csv')}`}
+                            download
+                            className="flex items-center gap-1"
+                          >
+                            <FileText size={14} />
+                            CSV
+                          </a>
                         </Button>
                       )}
                     </TableCell>
