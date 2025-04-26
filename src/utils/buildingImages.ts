@@ -1,3 +1,4 @@
+
 // Building type images
 export const buildingTypeImages = {
   residential: "/lovable-uploads/Residential building.png",

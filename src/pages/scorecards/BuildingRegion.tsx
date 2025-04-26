@@ -5,6 +5,7 @@ import Footer from "../../components/Footer";
 import ScorecardCard from "../../components/ScorecardCard";
 import ScorecardBreadcrumbs from "../../components/ScorecardBreadcrumbs";
 import StepProgress from "../../components/StepProgress";
+import { settlementImages } from "../../utils/buildingImages";
 import { capitalizeFirstLetter } from "../../utils/helpers";
 
 // Define settlement types 
@@ -13,13 +14,13 @@ const settlements = [
     id: "rural",
     title: "Rural",
     description: "Comprises all municipalities with no more than 50,000 inhabitants.",
-    image: "/lovable-uploads/efcd7f47-016c-4a5a-bb38-be0224e09fec.png"
+    image: settlementImages.rural
   },
   {
     id: "urban",
     title: "Urban",
     description: "Comprises all municipalities with more than 50,000 inhabitants.",
-    image: "/lovable-uploads/7ca312a9-7939-4d6c-93a7-1132293f5e84.png"
+    image: settlementImages.urban
   }
 ];
 

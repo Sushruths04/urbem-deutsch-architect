@@ -5,6 +5,7 @@ import Footer from "../../components/Footer";
 import ScorecardCard from "../../components/ScorecardCard";
 import ScorecardBreadcrumbs from "../../components/ScorecardBreadcrumbs";
 import StepProgress from "../../components/StepProgress";
+import { growthImages } from "../../utils/buildingImages";
 import { capitalizeFirstLetter } from "../../utils/helpers";
 
 // Define municipality growth types
@@ -13,13 +14,13 @@ const growthTypes = [
     id: "growing",
     title: "Growing Municipality",
     description: "Municipalities have been seeing net population increases over the past years.",
-    image: "/lovable-uploads/ed607513-cf8f-4d79-90da-54d258185806.png"
+    image: growthImages.growing
   },
   {
     id: "stagnant",
     title: "Stagnant Municipality",
     description: "Municipalities have not been seeing net population increases over the past years.",
-    image: "/lovable-uploads/2d4241a1-cfac-475f-8c59-968d016fcdb4.png"
+    image: growthImages.stagnant
   }
 ];
 

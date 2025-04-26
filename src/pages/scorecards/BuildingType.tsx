@@ -5,7 +5,7 @@ import Footer from "../../components/Footer";
 import ScorecardCard from "../../components/ScorecardCard";
 import ScorecardBreadcrumbs from "../../components/ScorecardBreadcrumbs";
 import StepProgress from "../../components/StepProgress";
-import { buildingTypeImages } from "../../utils/buildingImages";
+import { buildingTypeImages, buildingSubtypeImages } from "../../utils/buildingImages";
 import { capitalizeFirstLetter } from "../../utils/helpers";
 
 // Define the types and their subtypes
@@ -73,7 +73,7 @@ const BuildingType = () => {
               <ScorecardCard
                 key={subtype.id}
                 title={subtype.title}
-                imageSrc={buildingTypeImages[type]}
+                imageSrc={buildingSubtypeImages[subtype.id]}
                 imageAlt={`${subtype.title} image`}
                 link={`/scorecards/${type}/${subtype.id}`}
               />

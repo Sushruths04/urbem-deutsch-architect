@@ -1,28 +1,31 @@
+
 import { useParams, Navigate } from "react-router-dom";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import ScorecardCard from "../../components/ScorecardCard";
 import ScorecardBreadcrumbs from "../../components/ScorecardBreadcrumbs";
 import StepProgress from "../../components/StepProgress";
+import { regionImages, buildingSubtypeImages } from "../../utils/buildingImages";
+import { capitalizeFirstLetter } from "../../utils/helpers";
 
 // Define regions with their data
 const regions = [
   {
     id: "north",
     title: "North",
-    image: "/lovable-uploads/33f08614-648a-4a0a-a315-fdbbc59fd129.png", // Placeholder
+    image: regionImages.north,
     map: true
   },
   {
     id: "south",
     title: "South",
-    image: "/lovable-uploads/33f08614-648a-4a0a-a315-fdbbc59fd129.png", // Placeholder
+    image: regionImages.south,
     map: true
   },
   {
     id: "east",
     title: "East",
-    image: "/lovable-uploads/33f08614-648a-4a0a-a315-fdbbc59fd129.png", // Placeholder
+    image: regionImages.east,
     map: true
   }
 ];
