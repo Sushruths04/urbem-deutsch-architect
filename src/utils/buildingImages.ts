@@ -1,4 +1,3 @@
-
 // Building type images
 export const buildingTypeImages = {
   residential: "/lovable-uploads/Residential building.png",
@@ -34,6 +33,40 @@ export const growthImages = {
   stagnant: "/lovable-uploads/Stagnent municipality.png",
 };
 
+// PDF file mappings by type and year
+export const buildingPdfFiles = {
+  "single-family": {
+    "-1918": {
+      detached: "traditional",
+      "semi-detached": "traditional",
+      terraced: "traditional"
+    },
+    "1919-1948": {
+      detached: "traditional",
+      "semi-detached": "modern",
+      terraced: "modern"
+    },
+    "1949-1957": {
+      detached: "modern"
+    }
+  },
+  "multi-family": {
+    "-1918": {
+      detached: "traditional",
+      "semi-detached": "traditional",
+      terraced: "traditional"
+    },
+    "1919-1948": {
+      detached: "traditional",
+      "semi-detached": "modern",
+      terraced: "modern"
+    },
+    "1949-1957": {
+      detached: "modern"
+    }
+  }
+};
+
 // PDF naming convention helpers
 export const getPdfFileName = (params: {
   type: string;
@@ -41,8 +74,10 @@ export const getPdfFileName = (params: {
   region: string;
   settlement?: string;
   growth?: string;
+  year?: string;
+  adjacency?: string;
 }) => {
-  const { type, subtype, region, settlement, growth } = params;
+  const { type, subtype, region, settlement, growth, year, adjacency } = params;
   
   // For apartment blocks, simpler path
   if (subtype === "apartment-blocks") {
@@ -51,11 +86,11 @@ export const getPdfFileName = (params: {
   
   // For single/multi-family houses
   if (subtype === "single-family") {
-    return `SFH_${region}_1969-1978_${growth}_${settlement}.pdf`;
+    return `SFH_${region}_${year || "1969-1978"}_${growth}_${settlement}.pdf`;
   }
   
   if (subtype === "multi-family") {
-    return `MFH_${region}_2002-2009_${growth}_${settlement}.pdf`;
+    return `MFH_${region}_${year || "2002-2009"}_${growth}_${settlement}.pdf`;
   }
   
   return "";
