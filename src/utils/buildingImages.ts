@@ -1,4 +1,3 @@
-
 // Building type images
 export const buildingTypeImages = {
   residential: "/lovable-uploads/Residential building.png",
@@ -78,20 +77,21 @@ export const getPdfFileName = (params: {
   year?: string;
   adjacency?: string;
 }) => {
-  const { type, subtype, region, settlement, growth, year, adjacency } = params;
+  const { subtype, region, settlement, growth, year, adjacency } = params;
   
-  // For apartment blocks, simpler path
+  // For single-family houses
+  if (subtype === "single-family") {
+    return `SFH_${region}_${year}_${growth}_${settlement}.pdf`;
+  }
+  
+  // For multi-family houses
+  if (subtype === "multi-family") {
+    return `MFH_${region}_${year}_${growth}_${settlement}.pdf`;
+  }
+  
+  // For apartment blocks (simplified path)
   if (subtype === "apartment-blocks") {
     return `AB_${region}_1969-1978.pdf`;
-  }
-  
-  // For single/multi-family houses
-  if (subtype === "single-family") {
-    return `SFH_${region}_${year || "1969-1978"}_${growth}_${settlement}.pdf`;
-  }
-  
-  if (subtype === "multi-family") {
-    return `MFH_${region}_${year || "2002-2009"}_${growth}_${settlement}.pdf`;
   }
   
   return "";

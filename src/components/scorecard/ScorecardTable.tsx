@@ -56,7 +56,7 @@ export const ScorecardTable = ({
               <TableCell>{item.adjacency}</TableCell>
               <TableCell>{item.facadeType}</TableCell>
               <TableCell>
-                {item.pdf && (
+                {item.pdf && pdfFileName && (
                   <Button 
                     variant="outline" 
                     size="sm"
