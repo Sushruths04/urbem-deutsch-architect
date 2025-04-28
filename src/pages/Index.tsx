@@ -28,13 +28,13 @@ const Index = () => {
         <CallToAction />
         <div className="bg-gray-50 py-12 border-t">
           <div className="container mx-auto px-4 md:px-6">
-            <div className="flex flex-col items-center gap-6">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-8">
               <img 
                 src="/lovable-uploads/e7b2bbf2-0ad4-4dcc-960c-c30c52731286.png" 
                 alt="E3D RWTH Aachen University Logo" 
                 className="h-20 md:h-24"
               />
-              <div className="text-center">
+              <div className="text-center md:text-left">
                 <h1 className="text-2xl md:text-3xl font-bold text-urbem-blue mb-3">
                   HUB4LCA
                 </h1>
