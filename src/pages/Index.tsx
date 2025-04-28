@@ -10,6 +10,28 @@ const Index = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
+      <div className="bg-white py-8 border-b">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="flex flex-col items-center gap-6">
+            <img 
+              src="/lovable-uploads/e7b2bbf2-0ad4-4dcc-960c-c30c52731286.png" 
+              alt="E3D RWTH Aachen University Logo" 
+              className="h-20 md:h-24"
+            />
+            <div className="text-center">
+              <h1 className="text-2xl md:text-3xl font-bold text-urbem-blue mb-3">
+                HUB4LCA
+              </h1>
+              <p className="text-lg text-urbem-gray mb-2">
+                Heuristic Urban Building Modelling for Life Cycle Assessments project
+              </p>
+              <p className="text-sm text-urbem-gray">
+                Foundation Number: [Please provide foundation number]
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
       <main className="flex-grow">
         <HeroSection />
         <div className="py-10 md:py-16 container mx-auto px-4 md:px-6">
