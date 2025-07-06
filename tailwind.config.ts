@@ -63,11 +63,30 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				},
-				urbem: {
-					'blue': '#1E4B8C',
-					'light-blue': '#3A75B4',
-					'gray': '#58595B',
-					'light-gray': '#F5F5F5',
+				// Updated green theme colors
+				green: {
+					50: '#f0f9f4',
+					100: '#dcf4e3',
+					200: '#bce8ca',
+					300: '#8fd5a4',
+					400: '#5abb77',
+					500: '#369e54',
+					600: '#2a7f43',
+					700: '#236538',
+					800: '#1e5130',
+					900: '#1a4329',
+				},
+				sage: {
+					50: '#f6f7f6',
+					100: '#e3e7e3',
+					200: '#c7d1c7',
+					300: '#a3b5a3',
+					400: '#7a947a',
+					500: '#5c7a5c',
+					600: '#476347',
+					700: '#3a503a',
+					800: '#304030',
+					900: '#283628',
 				}
 			},
 			borderRadius: {
